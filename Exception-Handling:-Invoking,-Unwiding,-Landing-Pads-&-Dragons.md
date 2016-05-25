@@ -47,6 +47,7 @@ invoke void@maythrow()
    unwind label %dispatch.a
 ```
 where `%try.cont` is the normal successor and `%dispatch.a` is the exception successor
+
 ```C++
 catch(A){
   handle(A);
@@ -55,7 +56,7 @@ catch(A){
 Turns into:
 ```LLVM
 dispatch.a:
-%cpA=catchpad[%rtti.A*@A.Type]
+%cpA=catchpad[%rtti.A* @A.Type]
    to label %handle.a
    unwind label %dispatch.b
 handle.a:
@@ -73,7 +74,7 @@ catch(B){
 Turns into:
 ```LLVM
 dispatch.b:
-%cpB=catchpad[%rtti.B*@B.Type]
+%cpB=catchpad[%rtti.B* @B.Type]
    to label %handle.b
    unwind label %dispatch.b
 handle.b:
