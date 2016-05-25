@@ -20,3 +20,15 @@ Traditionally:
 `%ehvals=landingpad{i8*, i32} catch i8* null`
 `...`
 `}`
+
+New Exception Handling
+
+``````int main(){``````
+``````try{``````
+``````maythrow();``````
+``````} catch (A){``````
+``````handle(A);``````
+``````} catch(B){``````
+``````handle(B);``````
+``````}``````
+``````}``````
