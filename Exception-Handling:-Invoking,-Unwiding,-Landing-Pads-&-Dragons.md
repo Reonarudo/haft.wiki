@@ -23,8 +23,8 @@ Traditionally:
 
 New Exception Handling
 
-``````int main(){``````
-``````try{``````
+`int main(){`
+`try{`
 ``````maythrow();``````
 ``````} catch (A){``````
 ``````handle(A);``````
