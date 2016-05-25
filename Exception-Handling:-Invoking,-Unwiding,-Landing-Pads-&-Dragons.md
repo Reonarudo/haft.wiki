@@ -10,3 +10,21 @@
 * The _catch handler dispatch_ uses compare and branch on the selector.
 
 Traditionally:
+
+`define void @f() personality i32(...)* @__gxx_personality_vo{`
+
+`...`
+
+`invoke void @maythrow() to label %normal unwind label %lpad`
+
+`normal:`
+
+`...`
+
+`lpad:`
+
+`%ehvals=landingpad{i8*, i32} catch i8* null`
+
+`...`
+
+`}`
