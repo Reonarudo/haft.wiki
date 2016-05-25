@@ -26,12 +26,59 @@ New Exception Handling
 
 ```C++
 int main(){
+ try{
+  maythrow();
+ } catch (A){
+  handle(A);
+ } catch(B){
+  handle(B);
+ }
+}
+```
+```C++
 try{
-maythrow();
-} catch (A){
-handle(A);
-} catch(B){
-handle(B);
+  maythrow();
+ }
+```
+Turns into:
+```LLVM
+invoke void@maythrow()
+   to label %try.cont
+   unwind label %dispatch.a
+```
+```C++
+catch(A){
+  handle(A);
 }
+```
+Turns into:
+```LLVM
+dispatch.a:
+%cpA=catchpad[%rtti.A*@A.Type]
+   to label %handle.a
+   unwind label %dispatch.b
+handle.a:
+   invoke void@handleA()
+      to label %catchret.a
+      unwind label %catchend
+catchret.a:
+   catchret %cpA to label %exit
+```
+```C++
+catch(B){
+  handle(B);
 }
+```
+Turns into:
+```LLVM
+dispatch.b:
+%cpB=catchpad[%rtti.B*@B.Type]
+   to label %handle.b
+   unwind label %dispatch.b
+handle.b:
+   invoke void@handleB()
+      to label %catchret.b
+      unwind label %catchend
+catchret.b:
+   catchret %cpB to label %exit
 ```
