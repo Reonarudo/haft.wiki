@@ -46,6 +46,7 @@ invoke void@maythrow()
    to label %try.cont
    unwind label %dispatch.a
 ```
+where `%try.cont` is the normal successor and `%dispatch.a` is the exception successor
 ```C++
 catch(A){
   handle(A);
@@ -81,4 +82,12 @@ handle.b:
       unwind label %catchend
 catchret.b:
    catchret %cpB to label %exit
+```
+```LLVM
+catchpad[%rtti.A*@A.Type]
+```
+Produces a token that is then consumed in:
+```LLVM
+catchret.a:
+   catchret %cpA to label %exit
 ```
