@@ -10,25 +10,28 @@
 * The _catch handler dispatch_ uses compare and branch on the selector.
 
 Traditionally:
-
-`define void @f() personality i32(...)* @__gxx_personality_vo{`
-`...`
-`invoke void @maythrow() to label %normal unwind label %lpad`
-`normal:`
-`...`
-`lpad:`
-`%ehvals=landingpad{i8*, i32} catch i8* null`
-`...`
-`}`
+```llvm
+define void @f() personality i32(...)* @__gxx_personality_vo{
+...
+invoke void @maythrow() to label %normal unwind label %lpad
+normal:
+...
+lpad:
+%ehvals=landingpad{i8*, i32} catch i8* null
+...
+}
+```
 
 New Exception Handling
 
-`int main(){`
-`try{`
-``````maythrow();``````
-``````} catch (A){``````
-``````handle(A);``````
-``````} catch(B){``````
-``````handle(B);``````
-``````}``````
-``````}``````
+```C++
+int main(){
+try{
+maythrow();
+} catch (A){
+handle(A);
+} catch(B){
+handle(B);
+}
+}
+```
