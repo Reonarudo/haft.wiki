@@ -98,3 +98,12 @@ catchret.a:
 `-Z no-landing-pads`
 
 "it causes LLVM calls to be generated instead of invoke (i.e. code isn't generated to run destructors early), and marks all functions nounwind. Panic description strings are still generated though."
+
+Sources:
+* https://doc.rust-lang.org/book/error-handling.html
+* https://internals.rust-lang.org/t/stage1-tests-and-landing-pads/2606
+* https://internals.rust-lang.org/t/disabling-panic-handling/1834
+* http://lucumr.pocoo.org/2014/10/30/dont-panic/
+* http://mentorembedded.github.io/cxx-abi/abi-eh.html
+* http://libcxxabi.llvm.org/spec.html
+* https://www.youtube.com/watch?v=9TlR9hNZbck
