@@ -25,6 +25,8 @@ In Rust the following are not considered unsafe:
 
 Using Rust 1.8.0 that uses LLVM 3.8.0
 
+removing landingpads and unwiding on Rust generated LLVM: `-Z no-landing-pads`
+
 build bc(bytecode) file: `rustc -g -C opt-level=3 --emit=llvm-bc <filenname> -o <bcfilename>`
 
 building a pass (OSX): `clang++ -g -Wall -fno-rtti -fPIC -std=c++11 -stdlib=libc++ -dynamiclib <cpp_filename>-o <dylib_filename>`
