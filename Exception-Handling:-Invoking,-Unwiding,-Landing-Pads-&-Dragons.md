@@ -22,7 +22,7 @@ lpad:
 }
 ```
 
-New Exception Handling
+New Exception Handling based on Itanium
 
 ```C++
 int main(){
@@ -92,3 +92,9 @@ Produces a token that is then consumed in:
 catchret.a:
    catchret %cpA to label %exit
 ```
+
+## How to avoid this in Rust so that HAFT doesn't have to handle this?
+
+`-Z no-landing-pads`
+
+"it causes LLVM calls to be generated instead of invoke (i.e. code isn't generated to run destructors early), and marks all functions nounwind. Panic description strings are still generated though."
