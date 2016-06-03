@@ -99,6 +99,8 @@ catchret.a:
 
 "it causes LLVM calls to be generated instead of invoke (i.e. code isn't generated to run destructors early), and marks all functions nounwind. Panic description strings are still generated though."
 
+Alternately unwinding can be disabled in a Cargo.toml file by adding panic = 'abort'.
+
 Sources:
 * https://doc.rust-lang.org/book/error-handling.html
 * https://internals.rust-lang.org/t/stage1-tests-and-landing-pads/2606
@@ -107,3 +109,4 @@ Sources:
 * http://mentorembedded.github.io/cxx-abi/abi-eh.html
 * http://libcxxabi.llvm.org/spec.html
 * https://www.youtube.com/watch?v=9TlR9hNZbck
+* https://lifthrasiir.github.io/rustlog/why-is-a-rust-executable-large.html
