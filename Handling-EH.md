@@ -1,6 +1,7 @@
 Test code:
 
-`__attribute__((noinline))
+```c++
+__attribute__((noinline))
 int will_Throw_An_Exception(int argument){
     throw argument;
     return 1;
@@ -19,4 +20,5 @@ int main(){
     }
     
     return result;
-}`
+}
+```
