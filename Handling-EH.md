@@ -113,3 +113,5 @@ attributes #5 = { noreturn }
 
 Important flow:
 ![Exception flow](https://docs.google.com/drawings/d/1lMC7v7Rb0ojDazLrenLorHdCH8LYvg21RdWA0xTON_A/pub?w=1105&h=863)
+
+Notice that __cxa_begin_catch & __cxa_end_catch are libc++ specific exception handling functions and can be ignored in our context. 
