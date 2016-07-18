@@ -110,3 +110,6 @@ attributes #5 = { noreturn }
 !4 = !{!"omnipotent char", !5, i64 0}
 !5 = !{!"Simple C/C++ TBAA"}
 ```
+
+Important flow:
+![Exception flow](https://docs.google.com/drawings/d/1lMC7v7Rb0ojDazLrenLorHdCH8LYvg21RdWA0xTON_A/pub?w=1105&h=863)
